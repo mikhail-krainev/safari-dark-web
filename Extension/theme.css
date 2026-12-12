@@ -1,0 +1,20 @@
+/* One filter on the document. Keep frames in their original colours as a unit. */
+@media screen {
+  :root[data-sdw-dark] {
+    color-scheme: only light !important;
+    filter: invert(1) brightness(.91) !important;
+  }
+  /* Contrast lifts the black point of the filtered page by 16 or 32 levels. */
+  :root[data-sdw-dark="coal"] {
+    filter: invert(1) brightness(.91) contrast(.875) !important;
+  }
+  :root[data-sdw-dark="graphite"] {
+    filter: invert(1) brightness(.91) contrast(.75) !important;
+  }
+  :root[data-sdw-dark][data-sdw-clear] {
+    background-color: white !important;
+  }
+  :root[data-sdw-dark] :is(img, video, canvas, iframe, object, embed, svg image, [style*="url(" i]:empty) {
+    filter: invert(1) !important;
+  }
+}

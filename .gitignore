@@ -1,0 +1,5 @@
+.DS_Store
+.previous/
+/*.app/
+/*.zip
+__pycache__/

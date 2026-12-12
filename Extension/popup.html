@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Safari Dark Web</title>
+<link rel="stylesheet" href="popup.css">
+<header><img width="40" height="40" src="icon128.png" alt="">Safari Dark Web</header>
+<label class="row">Dark mode<input id="global" type="checkbox" role="switch" disabled></label>
+<label class="row"><span>On this site<small id="host">Loading…</small></span><input id="site" type="checkbox" role="switch" disabled></label>
+<fieldset disabled>
+  <legend>Shade of black</legend>
+  <label><input type="radio" name="tone" value="black"><span>Pure Black</span></label>
+  <label><input type="radio" name="tone" value="coal"><span>Charcoal</span></label>
+  <label><input type="radio" name="tone" value="graphite"><span>Graphite</span></label>
+</fieldset>
+<footer aria-live="polite"></footer>
+<script src="popup.js"></script>
+</html>
