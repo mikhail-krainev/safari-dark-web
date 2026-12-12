@@ -1,20 +1,24 @@
-/* One filter on the document. Keep frames in their original colours as a unit. */
+/* Replace light surfaces without filtering photos, overlays or embedded media. */
 @media screen {
   :root[data-sdw-dark] {
-    color-scheme: only light !important;
-    filter: invert(1) brightness(.91) !important;
+    --sdw-base: #000;
+    --sdw-panel: #151619;
+    color-scheme: dark !important;
   }
-  /* Contrast lifts the black point of the filtered page by 16 or 32 levels. */
-  :root[data-sdw-dark="coal"] {
-    filter: invert(1) brightness(.91) contrast(.875) !important;
-  }
-  :root[data-sdw-dark="graphite"] {
-    filter: invert(1) brightness(.91) contrast(.75) !important;
-  }
-  :root[data-sdw-dark][data-sdw-clear] {
-    background-color: white !important;
-  }
-  :root[data-sdw-dark] :is(img, video, canvas, iframe, object, embed, svg image, [style*="url(" i]:empty) {
-    filter: invert(1) !important;
-  }
+  :root[data-sdw-dark="coal"] { --sdw-base: #101010; --sdw-panel: #242528 }
+  :root[data-sdw-dark="graphite"] { --sdw-base: #202020; --sdw-panel: #303134 }
+  :root[data-sdw-dark][data-sdw-clear],
+  :root[data-sdw-dark] [data-sdw~="base"] { background-color: var(--sdw-base) !important }
+  :root[data-sdw-dark] [data-sdw~="panel"] { background-color: var(--sdw-panel) !important }
+  :root[data-sdw-dark] [data-sdw~="wash"] { background-color: rgb(255 255 255 / 8%) !important }
+  :root[data-sdw-dark] [data-sdw~="ink"] { color: #ebebed !important }
+  :root[data-sdw-dark] [data-sdw~="muted"] { color: #b2b4ba !important }
+  :root[data-sdw-dark] [data-sdw~="black"] { color: #111 !important }
+  :root[data-sdw-dark] [data-sdw~="link"] { color: #86baff !important }
+  :root[data-sdw-dark] [data-sdw~="edge"] { border-color: #48494e !important }
+  :root[data-sdw-dark] [data-sdw~="fill"] { fill: #ebebed !important }
+  :root[data-sdw-dark] [data-sdw~="stroke"] { stroke: #ebebed !important }
+  :root[data-sdw-dark] [data-sdw~="paper"] { background-color: white !important }
+  :root[data-sdw-dark] [data-sdw~="logo"] { background-color: #eee !important; border-radius: 4px }
+  :root[data-sdw-dark] [data-sdw~="field"]::placeholder { color: #a4a6ad !important }
 }

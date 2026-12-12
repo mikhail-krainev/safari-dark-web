@@ -33,8 +33,8 @@ Safari removes temporary extensions after **24 hours or when you quit Safari**, 
 ## Privacy and performance
 
 - Settings and excluded hostnames stay in local extension storage. No analytics, accounts or network requests.
-- A CSS filter changes the page. A small script checks for an existing dark theme and watches selected attributes on the two outer elements. No polling, background worker or full-page DOM scan.
-- Filters still use graphics resources. Some embedded frames, background images, charts and custom themes can look different. Turn off **On this site** if colors matter. Safari restricts extensions on internal pages.
+- The extension adjusts light neutral surfaces and text in batches. It checks for a native dark theme and processes newly inserted elements without polling or a background worker.
+- Photos, gradients and saturated backgrounds keep their colors. Some custom controls, embedded frames or styles that change after loading may still have low contrast. Turn off **On this site** if needed. Safari restricts extensions on internal pages.
 
 <details>
 <summary><strong>Build and test on macOS</strong></summary>

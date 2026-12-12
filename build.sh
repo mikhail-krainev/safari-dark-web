@@ -14,7 +14,7 @@ python3 - "$app" "$ext" <<'PY'
 import plistlib, sys
 for path, kind in zip(sys.argv[1:], ['APPL', 'XPC!']):
     info = dict(CFBundleName='Safari Dark Web', CFBundleExecutable='Safari Dark Web',
-                CFBundlePackageType=kind, CFBundleVersion='1', CFBundleShortVersionString='1.0.0',
+                CFBundlePackageType=kind, CFBundleVersion='3', CFBundleShortVersionString='1.0.2',
                 CFBundleIdentifier='io.github.mikhail-krainev.SafariDarkWeb', LSMinimumSystemVersion='14.0',
                 CFBundleInfoDictionaryVersion='6.0', CFBundleDevelopmentRegion='en')
     if kind == 'APPL':
