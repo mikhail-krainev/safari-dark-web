@@ -64,9 +64,20 @@
     return result;
   }
 
+  function lightBackground(bg) {
+    return bg?.neutral && bg.alpha >= .85 && bg.level >= lightSurface;
+  }
+
   function classify(node, parent) {
     const css = getComputedStyle(node);
-    const bg = color(css.backgroundColor);
+    // During hover transitions the computed color can still be transparent.
+    let background = css.backgroundColor;
+    if (surfaces.has(node) && css.transitionDuration !== '0s') {
+      const transition = node.getAnimations().find(animation =>
+        animation.transitionProperty === 'background-color' && !animation.effect?.pseudoElement);
+      background = transition?.effect?.getKeyframes().at(-1)?.backgroundColor ?? background;
+    }
+    const bg = color(background);
     const fg = color(css.color);
     const flags = [];
     let surface = parent;
@@ -77,7 +88,7 @@
     } else if (css.backgroundImage !== 'none') {
       surface = 'image';
     } else if (bg && bg.alpha >= .85) {
-      if (bg.neutral && bg.level >= lightSurface) {
+      if (lightBackground(bg)) {
         flags.push(node === document.body || bg.level >= 252 ? 'base' : 'panel');
         surface = 'dark';
       } else {
@@ -107,6 +118,11 @@
           if (paint?.neutral && paint.level < darkThreshold) flags.push(prop);
         }
       } else {
+        for (const side of ['before', 'after']) {
+          const pseudo = getComputedStyle(node, '::' + side);
+          if (pseudo.content === '""' && pseudo.backgroundImage === 'none' &&
+              lightBackground(color(pseudo.backgroundColor))) flags.push(side);
+        }
         if (node.matches('input, textarea')) flags.push('field');
         if (node.matches('img:is([class*="logo" i],[alt*="logo" i],[src*="logo" i])')) flags.push('logo');
         if (css.borderTopWidth !== '0px') {
@@ -129,6 +145,21 @@
     colors.clear();
     for (const [node, flags] of changes) node.setAttribute(marker, flags);
   }
+
+  // CSS hover changes do not trigger MutationObserver. Recheck only the
+  // elements entering or leaving the hover chain, without scanning descendants.
+  function updateHover(event) {
+    if (!document.documentElement?.hasAttribute(dark)) return;
+    const nodes = [];
+    for (let node = event.target; node && node !== document.body; node = node.parentElement) {
+      if (event.relatedTarget instanceof Node && node.contains(event.relatedTarget)) break;
+      if (surfaces.has(node)) nodes.push(node);
+    }
+    for (const node of nodes) node.removeAttribute(marker);
+    paint(nodes.reverse());
+  }
+  document.addEventListener('mouseover', updateHover, true);
+  document.addEventListener('mouseout', updateHover, true);
 
   // Process parents first. Limit style calculations during large live updates.
   function flush() {

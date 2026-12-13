@@ -10,6 +10,8 @@
   :root[data-sdw-dark][data-sdw-clear],
   :root[data-sdw-dark] [data-sdw~="base"] { background-color: var(--sdw-base) !important }
   :root[data-sdw-dark] [data-sdw~="panel"] { background-color: var(--sdw-panel) !important }
+  :root[data-sdw-dark] [data-sdw~="before"]::before,
+  :root[data-sdw-dark] [data-sdw~="after"]::after { background-color: var(--sdw-base) !important }
   :root[data-sdw-dark] [data-sdw~="wash"] { background-color: rgb(255 255 255 / 8%) !important }
   :root[data-sdw-dark] [data-sdw~="ink"] { color: #ebebed !important }
   :root[data-sdw-dark] [data-sdw~="muted"] { color: #b2b4ba !important }

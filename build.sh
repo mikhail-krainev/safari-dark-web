@@ -5,7 +5,7 @@ app="Safari Dark Web.app"
 ext="$app/Contents/PlugIns/Safari Dark Web.appex"
 resources="$ext/Contents/Resources"
 mkdir -p "$resources" "$ext/Contents/MacOS" "$app/Contents/"{MacOS,Resources}
-files=(manifest.json theme.js theme.css popup.html popup.css popup.js icon{48,128,512}.png moon{16,32}.png)
+files=(manifest.json theme.js theme.css popup.html popup.css popup.js compass.svg icon{48,128,512}.png moon{16,32}.png)
 (cd Extension && /usr/bin/zip -q -FS ../Safari-Dark-Web.zip "${files[@]}")
 zip -q -j Safari-Dark-Web.zip LICENSE
 unzip -oq Safari-Dark-Web.zip -d "$resources"
@@ -14,7 +14,7 @@ python3 - "$app" "$ext" <<'PY'
 import plistlib, sys
 for path, kind in zip(sys.argv[1:], ['APPL', 'XPC!']):
     info = dict(CFBundleName='Safari Dark Web', CFBundleExecutable='Safari Dark Web',
-                CFBundlePackageType=kind, CFBundleVersion='3', CFBundleShortVersionString='1.0.2',
+                CFBundlePackageType=kind, CFBundleVersion='4', CFBundleShortVersionString='1.0.3',
                 CFBundleIdentifier='io.github.mikhail-krainev.SafariDarkWeb', LSMinimumSystemVersion='14.0',
                 CFBundleInfoDictionaryVersion='6.0', CFBundleDevelopmentRegion='en')
     if kind == 'APPL':

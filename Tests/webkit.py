@@ -80,6 +80,35 @@ with sync_playwright() as pw:
         rgb = screenshot('tone').getpixel((1,1))[:3]
         print(tone, rgb)
         assert rgb == (level,) * 3
+    load("""
+      aside { position:relative; margin-left:24px; padding-left:16px; background:white }
+      aside::before, aside::after { content:''; position:absolute; width:16px; height:16px; transform:rotate(45deg) }
+      aside::before { left:-8px; background:white }
+      aside::after { right:0; background:#e31837 }
+      nav a { display:block; color:#007abc }
+      nav a:hover { background:#f8f8f8; color:#e60076 }
+    """)
+    page.evaluate("""document.body.innerHTML = '<aside>Profile</aside><nav><a><span>Course</span></a></nav>'""")
+    page.wait_for_selector('aside[data-sdw]', state='attached')
+    page.locator('span').hover()
+    def menu_colors():
+        return page.evaluate("""() => {
+          const card = document.querySelector('aside');
+          return [getComputedStyle(card, '::before'), getComputedStyle(card, '::after'),
+                  getComputedStyle(document.querySelector('a'))].map(css => css.backgroundColor);
+        }""")
+    screenshot('menu')
+    print('Menu', menu_colors())
+    assert menu_colors() == ['rgb(0, 0, 0)', 'rgb(227, 24, 55)', 'rgb(21, 22, 25)']
+    page.mouse.move(1, 1)
+    page.wait_for_function("getComputedStyle(document.querySelector('a')).backgroundColor === 'rgba(0, 0, 0, 0)'", timeout=2000)
+    page.add_style_tag(content='nav a { transition:background-color 100ms }')
+    page.locator('span').hover()
+    page.locator('a').evaluate('el => Promise.all(el.getAnimations().map(animation => animation.finished))')
+    assert menu_colors()[2] == 'rgb(21, 22, 25)'
+    page.evaluate("browser.storage.local.set({enabled:false})")
+    page.locator('a').evaluate('el => Promise.all(el.getAnimations().map(animation => animation.finished))')
+    assert menu_colors() == ['rgb(255, 255, 255)', 'rgb(227, 24, 55)', 'rgb(248, 248, 248)']
     # Compare rendered pixels, since computed colors alone miss document filters.
     load('body{margin:0;background:#f5f6fa;color:#111}')
     page.evaluate("""() => {
@@ -157,6 +186,7 @@ with sync_playwright() as pw:
     popup = browser.new_page(viewport={'width':340,'height':440}, device_scale_factor=2)
     popup.add_init_script(mock)
     popup.goto((extension/'popup.html').resolve().as_uri())
+    assert popup.locator('header img').evaluate('img => img.complete && img.naturalWidth > 0')
     assert popup.locator('[value=black]').is_checked()
     assert popup.evaluate('document.body.scrollWidth <= innerWidth')
     if update_screenshots:
