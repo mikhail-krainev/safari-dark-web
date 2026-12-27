@@ -11,6 +11,10 @@
 
 > **Start with the extension ZIP.** Safari supports temporary installation on macOS. The companion app is a developer build without Apple distribution signing or notarization.
 
+## What changed in 1.0.4
+
+The theme now follows expanded, focused and selected controls, including content inside open web components. This release fixes hard-to-read links and translucent map labels, preserves named-color samples and chart geometry, and avoids repainting virtualized lists for scroll-only style changes. [See reproductions and checks](docs/compatibility.md).
+
 ## Find your shade
 
 | Pure Black · `#000000` | Charcoal · `#101010` | Graphite · `#202020` |
@@ -33,8 +37,12 @@ Safari removes temporary extensions after **24 hours or when you quit Safari**, 
 ## Privacy and performance
 
 - Settings and excluded hostnames stay in local extension storage. No analytics, accounts or network requests.
-- The extension adjusts light neutral surfaces and text in batches. It checks for a native dark theme and processes newly inserted elements without polling or a background worker.
-- Photos, gradients and saturated backgrounds keep their colors. Some custom controls, embedded frames or styles that change after loading may still have low contrast. Turn off **On this site** if needed. Safari restricts extensions on internal pages.
+- Light neutral surfaces are darkened in batches. Text is checked against its local background; low-contrast accent text is lightened within its hue family. Native dark pages and the system's forced-colors mode are left alone.
+- Photos, video, canvas artwork and SVG data geometry are not inverted or recolored. Color swatches and gradients retain their paint. Light-backed SVG charts can keep light paper behind their labels.
+- Dynamic controls are rechecked on changes such as focus, selection and class/style updates. Open shadow trees use the same rules as the main document. Frame documents run separately where the browser grants injection; the top-level site switch applies to eligible embedded documents.
+- **Limits:** Closed shadow roots and browser-protected pages are not accessible. Injection into blank/srcdoc documents varies by WebKit host and permission context; a sandboxed frame with an opaque origin may stay unthemed. Background photos and mixed gradients do not reveal a single reliable text background. If an important detail is unclear, use **On this site** to restore the original.
+
+See [what was tested](docs/compatibility.md) for the regression cases, representative pages and test boundaries.
 
 <details>
 <summary><strong>Build and test on macOS</strong></summary>
@@ -47,7 +55,7 @@ With Xcode Command Line Tools and Python 3 installed, run the following from the
 ./build.sh
 ```
 
-The build produces both release ZIPs. Set `SIGN_IDENTITY` to use a local signing identity. Distribution also requires appropriate Apple signing and provisioning.
+The build produces both release ZIPs and the companion app from a clean staging directory. Existing outputs are moved into a uniquely named folder under `.previous/` only after the new build verifies. Pass an output directory as the first argument to keep the repository root untouched. Set `SIGN_IDENTITY` to use a local signing identity. Distribution also requires appropriate Apple signing and provisioning.
 
 For the WebKit checks, install Playwright, its WebKit browser and Pillow in a Python environment.
 
@@ -55,9 +63,23 @@ For the WebKit checks, install Playwright, its WebKit browser and Pillow in a Py
 python3 -m pip install playwright pillow
 python3 -m playwright install webkit
 python3 Tests/webkit.py
+python3 Tests/components.py
 ```
 
-Tests use simulated Safari storage and tab APIs. They check rendered colors, switching, exceptions, print styles and repeated DOM changes. Add `--screenshots` to regenerate the previews.
+The WebKit rendering tests simulate extension storage. They check rendered colors, switching, print styles, frames, components and repeated DOM changes. Add `--screenshots` to `Tests/webkit.py` to regenerate the previews.
+
+To exercise the **built ZIP** on macOS 15.4 or later, with Command Line Tools and Python 3 but no Playwright, run:
+
+```bash
+python3 Tests/native_webextension.py Safari-Dark-Web.zip
+```
+
+This opens the ZIP in Apple's nonpersistent WKWebExtension host, serves a localhost fixture, then exercises the popup and real storage changes. It neither installs an extension in Safari nor changes its settings. To check an unpacked extension in a disposable Chromium profile:
+
+```bash
+python3 -m playwright install chromium
+python3 Tests/chromium_extension.py
+```
 
 </details>
 

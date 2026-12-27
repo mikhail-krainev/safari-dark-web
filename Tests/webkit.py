@@ -128,7 +128,7 @@ with sync_playwright() as pw:
     assert samples == [(227,24,55), (41,49,66), (185,231,24)]
     assert im.getpixel((5,120))[:3] == (66,229,87)
     assert im.getpixel((140,120))[:3] == (50,100,255)
-    assert min(im.getpixel((170,120))[:3]) > 180
+    assert im.getpixel((170,120))[:3] == (17,17,17)  # SVG artwork retains its authored fill.
     assert max(im.getpixel((300,155))[:3]) < 45
     assert page.locator('span').evaluate('el => getComputedStyle(el).color') in ('rgb(17, 17, 17)', 'rgb(0, 0, 0)')
     page.evaluate("""() => {

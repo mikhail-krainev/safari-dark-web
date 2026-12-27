@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Safari Dark Web",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Dark mode for Safari with three shades of black and per-site controls.",
   "icons": { "48": "icon48.png", "128": "icon128.png", "512": "icon512.png" },
   "permissions": ["storage", "activeTab"],

@@ -3,10 +3,11 @@ const local = document.querySelector('#site');
 const statusText = document.querySelector('footer');
 const palette = document.querySelector('fieldset');
 const tones = [...palette.querySelectorAll('input')];
-const storage = browser.storage.local;
+const api = globalThis.browser ?? globalThis.chrome;
+const storage = api.storage.local;
 
 async function init() {
-  const [tab] = await browser.tabs.query({active: true, currentWindow: true});
+  const [tab] = await api.tabs.query({active: true, currentWindow: true});
   const host = /^https?:\/\//.test(tab?.url) ? new URL(tab.url).hostname : '';
   const key = 'off:' + host;
   const state = await storage.get(['enabled', 'tone', key]);

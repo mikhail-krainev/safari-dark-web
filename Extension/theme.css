@@ -7,20 +7,5 @@
   }
   :root[data-sdw-dark="coal"] { --sdw-base: #101010; --sdw-panel: #242528 }
   :root[data-sdw-dark="graphite"] { --sdw-base: #202020; --sdw-panel: #303134 }
-  :root[data-sdw-dark][data-sdw-clear],
-  :root[data-sdw-dark] [data-sdw~="base"] { background-color: var(--sdw-base) !important }
-  :root[data-sdw-dark] [data-sdw~="panel"] { background-color: var(--sdw-panel) !important }
-  :root[data-sdw-dark] [data-sdw~="before"]::before,
-  :root[data-sdw-dark] [data-sdw~="after"]::after { background-color: var(--sdw-base) !important }
-  :root[data-sdw-dark] [data-sdw~="wash"] { background-color: rgb(255 255 255 / 8%) !important }
-  :root[data-sdw-dark] [data-sdw~="ink"] { color: #ebebed !important }
-  :root[data-sdw-dark] [data-sdw~="muted"] { color: #b2b4ba !important }
-  :root[data-sdw-dark] [data-sdw~="black"] { color: #111 !important }
-  :root[data-sdw-dark] [data-sdw~="link"] { color: #86baff !important }
-  :root[data-sdw-dark] [data-sdw~="edge"] { border-color: #48494e !important }
-  :root[data-sdw-dark] [data-sdw~="fill"] { fill: #ebebed !important }
-  :root[data-sdw-dark] [data-sdw~="stroke"] { stroke: #ebebed !important }
-  :root[data-sdw-dark] [data-sdw~="paper"] { background-color: white !important }
-  :root[data-sdw-dark] [data-sdw~="logo"] { background-color: #eee !important; border-radius: 4px }
-  :root[data-sdw-dark] [data-sdw~="field"]::placeholder { color: #a4a6ad !important }
+  :root[data-sdw-dark][data-sdw-clear] { background-color: var(--sdw-base) !important }
 }
